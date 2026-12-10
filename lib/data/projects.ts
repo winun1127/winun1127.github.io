@@ -47,7 +47,7 @@ export const projects = [
       "MCP",
       "Next.js",
       "shadcn/ui",
-      "PosrgreSQL",
+      "PostgreSQL",
       "Docker",
       "Convex",
       "Confluence",
@@ -153,7 +153,7 @@ export const projects = [
     summary:
       "도메인 전문가의 접근성 진단을 모방하는 전문가 에이전트와 시각장애인의 키보드 내비게이션을 모사하는 사용자 에이전트로 **웹 접근성을 자동으로 진단하고 보고서를 작성하는 AI Agent** 개발",
     description:
-      "전문가·사용자 생성형 AI 기반 UX 접근성 평가 자동화를 위한 GUI 에이전트 기술을 개발 및 검증하는 선행 연구로, snc-a11y-expert-agent 과제의 기반이 되었다. 인간 전문가의 접근성 진단 도메인 지식을 활용해 웹 접근성 가이드라인 준수 여부를 평가하고 위반사항을 식별하는 전문가 에이전트와, 시각장애인의 키보드 내비게이션을 모사해 실제 과업 수행 과정에서 불편사항을 발견하는 사용자 에이전트를 설계·구현하고 그 유효성을 검증했다.",
+      "전문가·사용자 생성형 AI 기반 UX 접근성 평가 자동화를 위한 GUI 에이전트 기술을 개발 및 검증하는 선행 연구로, 후속 과제인 '전문가 맥락 기반 Multi-Agent AI 기반 디지털 접근성 자동 진단 및 UI 자동 생성 기술 개발'의 기반이 되었다. 인간 전문가의 접근성 진단 도메인 지식을 활용해 웹 접근성 가이드라인 준수 여부를 평가하고 위반사항을 식별하는 전문가 에이전트와, 시각장애인의 키보드 내비게이션을 모사해 실제 과업 수행 과정에서 불편사항을 발견하는 사용자 에이전트를 설계·구현하고 그 유효성을 검증했다.",
     funding: "한국연구재단 (KRW 100 million)",
     contribution: [
       "도메인 전문가의 진단 매뉴얼 기반 접근성 진단 Skills 구축",
@@ -170,7 +170,7 @@ export const projects = [
 
   {
     slug: "hyundai-corp-holdings-performance-agent",
-    title: " 실적 작성 및 분석 AI Agent PoC",
+    title: "실적 작성 및 분석 AI Agent PoC",
     period: "2024.09 — 2024.10",
     status: "Completed",
     with: "현대코퍼레이션홀딩스",

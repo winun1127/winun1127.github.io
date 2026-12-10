@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -9,6 +10,18 @@ import { projects, publications } from "@/lib/data";
 
 export function generateStaticParams() {
   return publications.map((pub) => ({ id: pub.id }));
+}
+
+export async function generateMetadata(
+  props: PageProps<"/publications/[id]">,
+): Promise<Metadata> {
+  const { id } = await props.params;
+  const publication = publications.find((p) => p.id === id);
+  if (!publication) return {};
+  return {
+    title: `${publication.title} | SeungEon Cha`,
+    description: publication.abstract.slice(0, 200),
+  };
 }
 
 export default async function PublicationDetailPage(

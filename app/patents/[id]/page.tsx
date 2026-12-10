@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -8,6 +9,18 @@ import { patents, projects } from "@/lib/data";
 
 export function generateStaticParams() {
   return patents.map((patent) => ({ id: patent.id }));
+}
+
+export async function generateMetadata(
+  props: PageProps<"/patents/[id]">,
+): Promise<Metadata> {
+  const { id } = await props.params;
+  const patent = patents.find((p) => p.id === id);
+  if (!patent) return {};
+  return {
+    title: `${patent.title} | SeungEon Cha`,
+    description: `Patent application ${patent.applicationNo} (${patent.period})`,
+  };
 }
 
 export default async function PatentDetailPage(

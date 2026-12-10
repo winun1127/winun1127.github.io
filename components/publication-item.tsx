@@ -16,12 +16,12 @@ export function PublicationItem({ publication }: { publication: Publication }) {
         href={isExternalReport ? publication.url! : `/publications/${publication.id}`}
         target={isExternalReport ? "_blank" : undefined}
         rel={isExternalReport ? "noopener noreferrer" : undefined}
-        className="group flex flex-row-reverse gap-5"
+        className="group flex flex-col gap-4 sm:flex-row-reverse sm:gap-5"
       >
         <Thumbnail
           src={publication.image}
           alt={publication.title}
-          className="aspect-video w-52 sm:w-80"
+          className="aspect-video w-full sm:w-64 lg:w-80"
         />
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">

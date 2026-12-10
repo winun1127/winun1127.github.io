@@ -102,9 +102,9 @@ export default function Home() {
           memory for LLM-based agents.
         </p>
         <p className="mt-3 font-serif text-lg italic leading-relaxed text-foreground/90">
-          I've collaborated with Hyundai Motor Group, i-SENS, and SNC Lab on R&D
+          I&apos;ve collaborated with Hyundai Motor Group, i-SENS, and SNC Lab on R&D
           projects, building and deploying these agents inside their
-          organizations — from generating UI that follows a company's design
+          organizations — from generating UI that follows a company&apos;s design
           system, to analyzing manufacturing QC data, to auditing web
           accessibility and writing reports.
         </p>

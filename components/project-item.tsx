@@ -11,12 +11,12 @@ export function ProjectItem({ project }: { project: Project }) {
     <li className="py-7">
       <Link
         href={`/projects/${project.slug}`}
-        className="group flex flex-row-reverse gap-5"
+        className="group flex flex-col gap-4 sm:flex-row-reverse sm:gap-5"
       >
         <Thumbnail
           src={project.image}
           alt={project.title}
-          className="aspect-video w-52 sm:w-80"
+          className="aspect-video w-full sm:w-64 lg:w-80"
         />
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
@@ -27,7 +27,7 @@ export function ProjectItem({ project }: { project: Project }) {
               </p>
             )}
           </div>
-          <h3 className="font-serif text-xl font-medium text-foreground group-hover:underline">
+          <h3 className="font-serif text-lg font-medium leading-snug text-foreground sm:text-xl group-hover:underline">
             {project.title}
           </h3>
           <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">

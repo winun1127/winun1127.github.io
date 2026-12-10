@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -9,6 +10,18 @@ import { patents, projects, publications } from "@/lib/data";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata(
+  props: PageProps<"/projects/[slug]">,
+): Promise<Metadata> {
+  const { slug } = await props.params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+  return {
+    title: `${project.title} | SeungEon Cha`,
+    description: project.summary.replace(/\*\*/g, ""),
+  };
 }
 
 function renderInlineText(text: string) {
@@ -131,6 +144,21 @@ export default async function ProjectDetailPage(
       {project.description && (
         <div className="mt-10 max-w-4xl space-y-4 border-t border-border pt-8 text-sm leading-relaxed text-foreground/90">
           {renderFormattedBlock(project.description)}
+        </div>
+      )}
+
+      {project.achievements && project.achievements.length > 0 && (
+        <div className="mt-10 max-w-4xl border-t border-border pt-8">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Achievements
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/90">
+            {project.achievements.map((item, i) => (
+              <li key={i} className="font-medium">
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

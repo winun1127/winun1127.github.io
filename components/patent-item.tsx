@@ -11,12 +11,12 @@ export function PatentItem({ patent }: { patent: Patent }) {
     <li className="py-5">
       <Link
         href={`/patents/${patent.id}`}
-        className="group flex flex-row-reverse gap-5"
+        className="group flex flex-col gap-4 sm:flex-row-reverse sm:gap-5"
       >
         <Thumbnail
           src={patent.image}
           alt={patent.title}
-          className="aspect-video w-52 sm:w-80"
+          className="aspect-video w-full sm:w-64 lg:w-80"
         />
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
