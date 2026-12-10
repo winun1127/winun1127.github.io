@@ -17,7 +17,7 @@ export default function PublicationsPage() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6 py-16 sm:py-20">
       <h1 className="mt-4 font-serif text-4xl font-medium leading-tight text-foreground">
-        논문
+        Publications
       </h1>
 
       <div className="mt-10 space-y-10">

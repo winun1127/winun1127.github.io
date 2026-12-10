@@ -18,19 +18,19 @@ function byFeaturedOrder<T extends { featured?: number }>(items: T[]): T[] {
 
 const highlights = [
   {
-    label: "연구개발과제",
+    label: "R&D Projects",
     value: `${projects.filter((p) => p.type === "연구개발과제").length}`,
-    sub: `실무책임자 ${projects.filter((p) => p.role === "실무책임자").length}건`,
+    sub: `${projects.filter((p) => p.role === "실무책임자").length} as Lead`,
   },
   {
-    label: "주저자 논문",
+    label: "Publications",
     value: `${publications.filter((p) => p.authors[0] === "SeungEon Cha").length}`,
-    sub: "피인용 65회",
+    sub: "65 citations",
   },
   {
-    label: "개발한 AI 에이전트",
+    label: "AI Agents Built",
     value: `${projects.filter((p) => p.tags.includes("AI Agent") && p.status === "Completed").length}`,
-    sub: "3년",
+    sub: "3 Years",
   },
 ];
 
@@ -44,14 +44,11 @@ export default function Home() {
       {/* Hero */}
       <section className="flex flex-wrap items-stretch justify-between gap-4">
         <div className="flex flex-col">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            AI 에이전트 엔지니어
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            AI Agent Engineer
           </p>
           <h1 className="mt-4 text-balance font-serif text-4xl font-medium leading-[1.1] text-foreground sm:text-5xl">
-            차승언
-            <span className="ml-3 align-middle font-serif text-xl text-muted-foreground sm:text-2xl">
-              SeungEon Cha
-            </span>
+            SeungEon Cha
           </h1>
 
           <div className="mt-6 flex flex-wrap gap-2">
@@ -71,7 +68,7 @@ export default function Home() {
                 <p className="font-serif text-2xl font-medium text-foreground">
                   {stat.value}
                 </p>
-                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+                <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.15em] text-muted-foreground">
                   {stat.label}
                 </p>
                 {stat.sub && (
@@ -85,7 +82,7 @@ export default function Home() {
         </div>
         <Image
           src={profileImage}
-          alt="차승언 프로필 사진"
+          alt="SeungEon Cha"
           priority
           className="h-64 w-auto aspect-2/3 rounded-lg object-cover"
         />
@@ -93,28 +90,30 @@ export default function Home() {
 
       {/* About */}
       <section className="mt-12 border-y border-border py-7">
-        <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-          소개
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          About
         </p>
-        <p className="mt-3 text-base leading-relaxed text-foreground/90 sm:text-lg">
-          조직과 개인의 비효율적이고 반복적인 업무를 AI-assisted 워크플로우로
-          전환해 생산성을 높이는{" "}
-          <strong className="font-semibold">AX를 위한 AI 에이전트</strong>를
-          만듭니다. LLM 기반 에이전트의 도구(Tools), 워크플로우, 스킬(Skills),
-          메모리(Memory)를 설계하고 개발하는 일에 집중하고 있습니다.
+        <p className="mt-3 font-serif text-lg italic leading-relaxed text-foreground/90">
+          I build{" "}
+          <strong className="font-semibold not-italic">AI Agents for AX</strong>{" "}
+          — turning inefficient and repetitive work into AI-assisted workflows
+          that improve productivity for organizations and individuals. My work
+          centers on designing and developing tools, workflows, skills, and
+          memory for LLM-based agents.
         </p>
-        <p className="mt-3 text-base leading-relaxed text-foreground/90 sm:text-lg">
-          현대자동차그룹, 아이센스(i-SENS), SNC Lab과 연구개발과제를 수행하며 각
-          조직 내부에 에이전트를 직접 구축하고 배포해 왔습니다. 회사의 디자인
-          시스템을 따르는 UI 생성부터 제조 품질관리(QC) 데이터 분석, 웹 접근성
-          진단 및 보고서 작성까지 다양한 업무를 다룹니다.
+        <p className="mt-3 font-serif text-lg italic leading-relaxed text-foreground/90">
+          I&apos;ve collaborated with Hyundai Motor Group, i-SENS, and SNC Lab on R&D
+          projects, building and deploying these agents inside their
+          organizations — from generating UI that follows a company&apos;s design
+          system, to analyzing manufacturing QC data, to auditing web
+          accessibility and writing reports.
         </p>
       </section>
 
       {/* Skills */}
       <section className="mt-14 mb-4">
-        <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-          기술 스택
+        <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          Skills
         </h2>
         <ul className="mt-4 list-disc space-y-3 border-t border-border pl-5 pt-6">
           {cv.skills.map(({ category, items }) => (
@@ -137,14 +136,14 @@ export default function Home() {
       {/* Selected projects */}
       <section className="mt-14">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            대표 프로젝트
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Selected Projects
           </h2>
           <Link
             href="/projects"
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
-            전체 보기
+            View all
             <ArrowUpRight className="size-3" />
           </Link>
         </div>
@@ -159,14 +158,14 @@ export default function Home() {
       {/* Selected publications */}
       <section className="mt-14">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            대표 논문
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Selected Publications
           </h2>
           <Link
             href="/publications"
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
-            전체 보기
+            View all
             <ArrowUpRight className="size-3" />
           </Link>
         </div>
@@ -181,14 +180,14 @@ export default function Home() {
       {/* Selected patents */}
       <section className="mt-14">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            대표 특허
+          <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Selected Patents
           </h2>
           <Link
             href="/patents"
             className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
           >
-            전체 보기
+            View all
             <ArrowUpRight className="size-3" />
           </Link>
         </div>

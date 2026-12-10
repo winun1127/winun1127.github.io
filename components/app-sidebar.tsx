@@ -29,11 +29,11 @@ import {
   SidebarSeparator,
 } from "@/components/ui/sidebar";
 const navItems = [
-  { href: "/", label: "홈", icon: Home },
-  { href: "/projects", label: "프로젝트", icon: Folder },
-  { href: "/publications", label: "논문", icon: BookOpen },
-  { href: "/patents", label: "특허", icon: Lightbulb },
-  { href: "/resume", label: "이력서", icon: ScrollText },
+  { href: "/", label: "Home", icon: Home },
+  { href: "/projects", label: "Projects", icon: Folder },
+  { href: "/publications", label: "Publications", icon: BookOpen },
+  { href: "/patents", label: "Patents", icon: Lightbulb },
+  { href: "/resume", label: "Resume", icon: ScrollText },
 ];
 
 function GithubMark(props: React.SVGProps<SVGSVGElement>) {
@@ -61,10 +61,10 @@ export function AppSidebar() {
         <div className="flex items-center gap-3 px-2 py-1.5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0">
           <div className="flex min-w-0 flex-col group-data-[collapsible=icon]:hidden">
             <span className="truncate font-serif text-base font-semibold leading-tight text-foreground">
-              차승언
+              SeungEon Cha
             </span>
             <span className="truncate text-xs text-muted-foreground">
-              석사과정
+              M.S. Student
             </span>
           </div>
         </div>
@@ -73,7 +73,7 @@ export function AppSidebar() {
           <Building2 className="mt-0.5 size-3.5 shrink-0" />
           <span className="leading-snug">
             <Link href="https://hai.seoultech.ac.kr/index.do">
-              서울과학기술대학교 HAI Lab
+              SeoulTech HAI Lab
             </Link>
           </span>
         </div>
@@ -144,7 +144,7 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>메뉴</SidebarGroupLabel>
+          <SidebarGroupLabel>Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
@@ -174,7 +174,7 @@ export function AppSidebar() {
 
       <SidebarFooter>
         <p className="px-2 py-1 font-mono text-[10px] tracking-wide text-muted-foreground/70 group-data-[collapsible=icon]:hidden">
-          &copy; 2026 차승언
+          &copy; 2026 SeungEon Cha
         </p>
       </SidebarFooter>
 

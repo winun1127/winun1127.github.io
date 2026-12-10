@@ -7,7 +7,6 @@ import { Fragment } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { patents, projects, publications } from "@/lib/data";
-import { statusLabel, tagLabel } from "@/lib/labels";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -20,7 +19,7 @@ export async function generateMetadata(
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
-    title: `${project.title} | 차승언`,
+    title: `${project.title} | SeungEon Cha`,
     description: project.summary.replace(/\*\*/g, ""),
   };
 }
@@ -87,14 +86,14 @@ export default async function ProjectDetailPage(
         className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3" />
-        전체 프로젝트
+        All projects
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{project.type}</Badge>
         {project.with && (
           <p className="font-mono text-xs italic text-muted-foreground/80">
-            {project.with} 협력
+            w/ {project.with}
           </p>
         )}
       </div>
@@ -104,7 +103,7 @@ export default async function ProjectDetailPage(
 
       <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
         <span>{project.period}</span>
-        <span>({statusLabel(project.status)})</span>
+        <span>({project.status})</span>
       </div>
 
       <div className="mt-3 space-y-1 text-sm leading-relaxed text-muted-foreground">
@@ -120,7 +119,7 @@ export default async function ProjectDetailPage(
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {project.tags.map((tag) => (
           <Badge key={tag} variant="outline">
-            {tagLabel(tag)}
+            {tag}
           </Badge>
         ))}
       </div>
@@ -133,10 +132,10 @@ export default async function ProjectDetailPage(
 
       {project.summary && (
         <div className="mt-8 max-w-4xl">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            요약
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            TL;DR
           </p>
-          <p className="mt-2 text-base leading-relaxed text-foreground/90 sm:text-lg">
+          <p className="mt-2 font-serif text-lg italic leading-relaxed text-foreground/90">
             {renderInlineText(project.summary)}
           </p>
         </div>
@@ -150,8 +149,8 @@ export default async function ProjectDetailPage(
 
       {project.achievements && project.achievements.length > 0 && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            성과
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Achievements
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/90">
             {project.achievements.map((item, i) => (
@@ -165,8 +164,8 @@ export default async function ProjectDetailPage(
 
       {project.contribution.length > 0 && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            담당 업무
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Contribution
           </p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/90">
             {project.contribution.map((item, i) => (
@@ -178,8 +177,8 @@ export default async function ProjectDetailPage(
 
       {project.skills.length > 0 && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            사용 기술
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Skills
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {project.skills.map((skill) => (
@@ -194,8 +193,8 @@ export default async function ProjectDetailPage(
       {(project.relatedPublications.length > 0 ||
         project.relatedPatents.length > 0) && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            관련 성과
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Related Achievements
           </p>
           <ul className="mt-3 divide-y divide-border">
             {publications
@@ -203,7 +202,7 @@ export default async function ProjectDetailPage(
               .map((pub) => (
                 <li key={pub.id} className="py-3">
                   <Badge variant="secondary" className="shrink-0">
-                    논문
+                    Publication
                   </Badge>
                   <div className="mt-1.5">
                     <Link
@@ -235,7 +234,7 @@ export default async function ProjectDetailPage(
               .map((patent) => (
                 <li key={patent.id} className="py-3">
                   <Badge variant="outline" className="shrink-0">
-                    특허
+                    Patent
                   </Badge>
                   <div className="mt-1.5">
                     <Link
