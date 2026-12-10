@@ -86,7 +86,7 @@ export const projects = [
     title:
       "조제혈·임상·컨트롤솔루션 측정 데이터 기반 품질 관리 자동화를 위한 정리-모니터링-분석 AI Agent 기술 개발",
     period: "2026.06 — 2026.11",
-    status: "WIP",
+    status: "Completed",
     with: "i-SENS",
     tags: ["AI Agent", "LLM", "AX", "Data Analysis", "QC"],
     skills: [
