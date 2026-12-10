@@ -1,40 +1,5 @@
 export const publications = [
   {
-    id: "publication-2027-design-system-ui-generation-extended",
-    title:
-      "LLM Agents for Design System-Compliant User Interface Generation: A Comparative Study of Context Engineering and User Prompting Strategies",
-    authors: ["SeungEon Cha", "Dongyub Lee", "Sunghyun Jo", "Kyoungwon Seo"],
-    venue: "CHI 2027",
-    year: 2027,
-    type: "Conference",
-    status: "Under Review",
-    tags: ["AI Agent", "LLM", "UI/UX", "Design System"],
-    abstract:
-      "Large language model (LLM) agents are increasingly used for user interface (UI) generation, yet enterprise settings require compliance with organizational design systems. However, it remains unclear how design system knowledge might be provided to agents, and how practitioners actually interact with them. Study 1 compares three context engineering strategies—instruction-based, context-based, and registry-based—for design system-compliant UI generation. Results show that the registry-based strategy achieved the highest compliance and visual similarity, while other strategies were less accurate but more cost-efficient. Study 2 identifies three prompting strategy types—Full-spec Starter, Layout-first Builder, and Low-spec Starter—of practitioners by characterizing real-world interactions with a deployed LLM agent-based design system-compliant UI generation, revealing differences in upfront specification and subsequent behavior. Together, these studies offer empirical guidance for selecting context engineering strategies based on desired compliance granularity and for understanding how users interact with LLM agents for UI generation.",
-    image:
-      "/images/publications/publication-2027-design-system-ui-generation-extended.png",
-    relatedProjects: ["hyundai-uiux-agentic-automation"] as string[],
-  },
-  {
-    id: "publication-2027-a11y-auditor-agent",
-    title:
-      "A11yAuditor: An Agentic Workflow for Focused Reasoning and Precise Context Retrieval in Automated Web Accessibility Auditing",
-    authors: ["SeungEon Cha", "Dongyub Lee", "Sunyoung Jang", "Kyoungwon Seo"],
-    venue: "CHI 2027",
-    year: 2027,
-    type: "Conference",
-    status: "Under Review",
-    tags: ["AI Agent", "LLM", "UI/UX", "Accessibility"],
-    abstract:
-      "Large language model-based agents are increasingly used for automated web accessibility auditing by invoking existing hard-coded checkers as tools. However, current approaches suffer from two fundamental limitations: (1) a broad task scope requires a single agent to audit multiple accessibility criteria simultaneously, causing reasoning interference; and (2) noisy observations introduced by tool outputs force the agent to reason over large amounts of criterion-irrelevant context, degrading audit performance. To address these limitations, we propose A11yAuditor, a novel agentic workflow consisting of two complementary components: (i) per-criterion audit decomposes accessibility auditing into dedicated criterion-specific agents, transforming broad task scopes into focused reasoning tasks; and (ii) agentic search persists tool outputs in a virtual filesystem and enables each agent to actively retrieve only criterion-relevant evidence, enabling precise context retrieval. Together, these components reduce reasoning interference and context noise during agent execution. We evaluate both A11yAuditor and a representative tool-using agent baseline against real-world accessibility audit reports produced by certified human experts as ground truth. Experimental results show that A11yAuditor significantly improves accessibility audit performance, achieving higher precision, recall, and F1 through focused task scopes and precise context retrieval. Ablation studies reveal that per-criterion audit and agentic search contribute synergistically, while scalability experiments demonstrate that the proposed workflow remains robust as the number of accessibility criteria increases.",
-    featured: 2,
-    image: "/images/publications/publication-2027-a11y-auditor-agent.png",
-    relatedProjects: [
-      "snc-a11y-expert-agent",
-      "snc-gui-a11y-eval-agent",
-    ] as string[],
-  },
-  {
     id: "publication-2026-design-system-ui-generation",
     title:
       "Design System-Compliant User Interface Generation with LLM Agents: A Comparative Study of Context Engineering Strategies",
@@ -50,7 +15,7 @@ export const publications = [
     featured: 1,
     image:
       "/images/publications/publication-2026-design-system-ui-generation.png",
-    relatedProjects: ["hyundai-uiux-agentic-automation"] as string[],
+    relatedProjects: ["hyundai-production-plan-ui-poc"] as string[],
   },
   {
     id: "publication-2026-agentic-ui-generation-eval",
@@ -67,7 +32,7 @@ export const publications = [
       "Recent advances in AI-powered user interface (UI) generation using large language model (LLM)-based agents enable users to create UIs from natural language descriptions. However, most existing systems struggle to satisfy enterprise-specific design guidelines, limiting real-world adoption. To investigate how LLM-based agents can more reliably generate design guidelines-compliant UIs, we compare three distinct approaches. The component-based approach achieves the highest compliance rate, outperforming the other methods despite moderately higher costs and latency. These findings suggest that generating UIs through reusable components is more effective for ensuring design guideline compliance than relying on LLM interpretation of textual specifications.",
     image:
       "/images/publications/publication-2026-agentic-ui-generation-eval.png",
-    relatedProjects: ["hyundai-uiux-agentic-automation"] as string[],
+    relatedProjects: ["hyundai-production-plan-ui-poc"] as string[],
   },
   {
     id: "publication-2025-clone-mci-diagnosis",
@@ -83,7 +48,7 @@ export const publications = [
     venue: "CHI 2025",
     year: 2025,
     type: "Conference",
-    featured: 4,
+    featured: 3,
     status: "Completed",
     tags: ["LLM", "Reasoning", "Medical AI"],
     url: "https://dl.acm.org/doi/full/10.1145/3706599.3720111",
@@ -101,7 +66,7 @@ export const publications = [
     year: 2025,
     type: "Conference",
     status: "Completed",
-    featured: 3,
+    featured: 2,
     tags: ["AI Agent", "LLM", "Tool Calling"],
     url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12131535",
     abstract:
@@ -139,7 +104,7 @@ export const publications = [
     url: "https://www.mdpi.com/2076-3417/14/9/3672",
     abstract:
       "The course-recommender system (CRS), designed to aid students' course-selection decision-making process by suggesting courses aligned with their interests and grades, plays a crucial role in fulfilling curricular requirements, enhancing career opportunities, and fostering intellectual growth. Recent advancements in artificial intelligence (AI) have empowered CRSs to deliver personalized recommendations by considering individual contexts. However, the impact of AI-based CRS on students' course-selection decision-making process (inter alia, search and evaluation phases) is an open question. Understanding student perceptions and expectations of AI-based CRSs is key to optimizing their decision-making process in course selection. For this purpose, we employed speed dating with storyboards to gather insights from 24 students on five different types of AI-based CRS. The results revealed that students expected AI-based CRSs to play an assistive role in the search phase, helping them efficiently complete time-consuming search tasks in less time. Conversely, during the evaluation phase, students expected AI-based CRSs to play a leading role as a benchmark to address their uncertainty about course suitability, learning value, and serendipity. These findings underscore the adaptive nature of AI-based CRSs, which adjust according to the intricacies of students' course-selection decision-making process, fostering fruitful collaboration between students and AI.",
-    featured: 5,
+    featured: 4,
     image: "/images/publications/publication-2024-ai-course-recommender.png",
     relatedProjects: [
       "hai-future-classroom-copilot",

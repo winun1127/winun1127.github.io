@@ -26,7 +26,6 @@ export const patents = [
     featured: 2,
     image: "/images/patents/patent-2026-ui-design-guideline.png",
     relatedProjects: [
-      "hyundai-uiux-agentic-automation",
       "hyundai-production-plan-ui-poc",
     ] as string[],
   },
