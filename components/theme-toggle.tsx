@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       variant="ghost"
       size="icon"
       className={cn("relative", className)}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label={isDark ? "라이트 테마로 전환" : "다크 테마로 전환"}
       onClick={toggleTheme}
     >
       <Sun className="scale-100 dark:scale-0" />

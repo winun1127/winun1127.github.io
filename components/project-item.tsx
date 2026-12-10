@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { projects } from "@/lib/data";
+import { statusLabel, tagLabel } from "@/lib/labels";
 
 type Project = (typeof projects)[number];
 
@@ -23,7 +24,7 @@ export function ProjectItem({ project }: { project: Project }) {
             <Badge variant="secondary">{project.type}</Badge>
             {project.with && (
               <p className="font-mono text-xs italic text-muted-foreground/80">
-                w/ <span className="font-semibold">{project.with}</span>
+                <span className="font-semibold">{project.with}</span> 협력
               </p>
             )}
           </div>
@@ -32,7 +33,7 @@ export function ProjectItem({ project }: { project: Project }) {
           </h3>
           <div className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-muted-foreground">
             <span>{project.period}</span>
-            <span>({project.status})</span>
+            <span>({statusLabel(project.status)})</span>
           </div>
 
           <div className="mt-2 max-w-2xl space-y-1 text-sm leading-relaxed text-muted-foreground">
@@ -48,7 +49,7 @@ export function ProjectItem({ project }: { project: Project }) {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {project.tags.map((tag) => (
               <Badge key={tag} variant="outline">
-                {tag}
+                {tagLabel(tag)}
               </Badge>
             ))}
           </div>

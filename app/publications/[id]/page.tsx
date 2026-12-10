@@ -7,6 +7,7 @@ import { AuthorList } from "@/components/author-list";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { projects, publications } from "@/lib/data";
+import { publicationTypeLabel, tagLabel } from "@/lib/labels";
 
 export function generateStaticParams() {
   return publications.map((pub) => ({ id: pub.id }));
@@ -19,7 +20,7 @@ export async function generateMetadata(
   const publication = publications.find((p) => p.id === id);
   if (!publication) return {};
   return {
-    title: `${publication.title} | SeungEon Cha`,
+    title: `${publication.title} | 차승언`,
     description: publication.abstract.slice(0, 200),
   };
 }
@@ -43,12 +44,14 @@ export default async function PublicationDetailPage(
         className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3" />
-        All publications
+        전체 논문
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
         {publication.type && (
-          <Badge variant="secondary">{publication.type}</Badge>
+          <Badge variant="secondary">
+            {publicationTypeLabel(publication.type)}
+          </Badge>
         )}
         <p className="font-mono text-xs text-muted-foreground">
           {publication.venue}
@@ -67,7 +70,7 @@ export default async function PublicationDetailPage(
         <div className="flex flex-wrap items-center gap-2">
           {publication.tags.map((tag) => (
             <Badge key={tag} variant="outline">
-              {tag}
+              {tagLabel(tag)}
             </Badge>
           ))}
         </div>
@@ -79,7 +82,7 @@ export default async function PublicationDetailPage(
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
           >
-            View paper
+            논문 보기
             <ArrowUpRight className="size-3.5" />
           </a>
         )}
@@ -93,8 +96,8 @@ export default async function PublicationDetailPage(
 
       {publication.abstract && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Abstract
+          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            초록
           </p>
           <p className="mt-3 text-sm leading-relaxed text-foreground/90">
             {publication.abstract}
@@ -104,8 +107,8 @@ export default async function PublicationDetailPage(
 
       {relatedProjects.length > 0 && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Related Projects
+          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            관련 프로젝트
           </p>
           <ul className="mt-3 divide-y divide-border">
             {relatedProjects.map((project) => (
