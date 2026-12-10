@@ -23,21 +23,22 @@ const sourceSerif = Source_Serif_4({
 });
 
 const description =
-  "AI Agent Engineer & M.S. Student at SeoulTech HAI Lab. Designing and building LLM-based agents (tools, skills, memory) for real-world AX — with Hyundai Motor Group, i-SENS, SNC Lab, and onclev.";
+  "서울과학기술대학교 HAI Lab 석사과정, AI 에이전트 엔지니어. 현대자동차그룹, 아이센스, SNC Lab, 온클레브와 함께 실제 업무 AX를 위한 LLM 기반 에이전트(도구, 스킬, 메모리)를 설계하고 개발합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://winun1127.github.io"),
-  title: "SeungEon Cha | AI Agent Engineer",
+  title: "차승언 | AI 에이전트 엔지니어",
   description,
   openGraph: {
-    title: "SeungEon Cha | AI Agent Engineer",
+    title: "차승언 | AI 에이전트 엔지니어",
     description,
     images: ["/profile.png"],
     type: "profile",
+    locale: "ko_KR",
   },
   twitter: {
     card: "summary",
-    title: "SeungEon Cha | AI Agent Engineer",
+    title: "차승언 | AI 에이전트 엔지니어",
     description,
     images: ["/profile.png"],
   },
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
