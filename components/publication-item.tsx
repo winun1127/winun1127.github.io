@@ -4,7 +4,6 @@ import { AuthorList } from "@/components/author-list";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { publications } from "@/lib/data";
-import { publicationTypeLabel, statusLabel, tagLabel } from "@/lib/labels";
 
 type Publication = (typeof publications)[number];
 
@@ -26,13 +25,11 @@ export function PublicationItem({ publication }: { publication: Publication }) {
         />
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">
-              {publicationTypeLabel(publication.type)}
-            </Badge>
+            <Badge variant="secondary">{publication.type}</Badge>
             <p className="font-mono text-xs italic text-muted-foreground/80">
               {publication.venue}{" "}
               {publication.status !== "Completed"
-                ? `(${statusLabel(publication.status)})`
+                ? `(${publication.status})`
                 : ""}
             </p>
           </div>
@@ -46,7 +43,7 @@ export function PublicationItem({ publication }: { publication: Publication }) {
           <div className="mt-2.5 flex flex-wrap gap-2">
             {publication.tags.map((tag) => (
               <Badge key={tag} variant="outline">
-                {tagLabel(tag)}
+                {tag}
               </Badge>
             ))}
           </div>

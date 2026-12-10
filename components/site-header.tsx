@@ -17,11 +17,11 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { patents, projects, publications } from "@/lib/data";
 
 const labels: Record<string, string> = {
-  "/": "홈",
-  "/projects": "프로젝트",
-  "/publications": "논문",
-  "/patents": "특허",
-  "/resume": "이력서",
+  "/": "Home",
+  "/projects": "Projects",
+  "/publications": "Publications",
+  "/patents": "Patents",
+  "/resume": "Resume",
 };
 
 type Crumb = { label: string; href?: string };
@@ -39,7 +39,7 @@ function getBreadcrumb(pathname: string): Crumb[] {
     const slug = pathname.slice("/projects/".length);
     const project = projects.find((p) => p.slug === slug);
     return [
-      { label: "프로젝트", href: "/projects" },
+      { label: "Projects", href: "/projects" },
       { label: project ? shortenTitle(project.title) : slug },
     ];
   }
@@ -47,7 +47,7 @@ function getBreadcrumb(pathname: string): Crumb[] {
     const id = pathname.slice("/publications/".length);
     const publication = publications.find((p) => p.id === id);
     return [
-      { label: "논문", href: "/publications" },
+      { label: "Publications", href: "/publications" },
       { label: publication ? shortenTitle(publication.title) : id },
     ];
   }
@@ -55,11 +55,11 @@ function getBreadcrumb(pathname: string): Crumb[] {
     const id = pathname.slice("/patents/".length);
     const patent = patents.find((p) => p.id === id);
     return [
-      { label: "특허", href: "/patents" },
+      { label: "Patents", href: "/patents" },
       { label: patent ? shortenTitle(patent.title) : id },
     ];
   }
-  return [{ label: labels[pathname] ?? "홈" }];
+  return [{ label: labels[pathname] ?? "Home" }];
 }
 
 export function SiteHeader() {
@@ -76,7 +76,7 @@ export function SiteHeader() {
               render={<Link href="/" />}
               className="shrink-0 text-muted-foreground"
             >
-              포트폴리오
+              Portfolio
             </BreadcrumbLink>
           </BreadcrumbItem>
           {crumbs.map((crumb, index) => (

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { patents } from "@/lib/data";
-import { tagLabel } from "@/lib/labels";
 
 type Patent = (typeof patents)[number];
 
@@ -24,7 +23,7 @@ export function PatentItem({ patent }: { patent: Patent }) {
             <Badge variant="secondary">{patent.status}</Badge>
             {patent.with && (
               <p className="font-mono text-xs italic text-muted-foreground/80">
-                <span className="font-semibold">{patent.with}</span> 협력
+                w/ <span className="font-semibold">{patent.with}</span>
               </p>
             )}
           </div>
@@ -38,7 +37,7 @@ export function PatentItem({ patent }: { patent: Patent }) {
           <div className="mt-2.5 flex flex-wrap gap-2">
             {patent.tags.map((tag) => (
               <Badge key={tag} variant="outline">
-                {tagLabel(tag)}
+                {tag}
               </Badge>
             ))}
           </div>

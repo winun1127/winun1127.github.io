@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Thumbnail } from "@/components/thumbnail";
 import { patents, projects } from "@/lib/data";
-import { tagLabel } from "@/lib/labels";
 
 export function generateStaticParams() {
   return patents.map((patent) => ({ id: patent.id }));
@@ -19,8 +18,8 @@ export async function generateMetadata(
   const patent = patents.find((p) => p.id === id);
   if (!patent) return {};
   return {
-    title: `${patent.title} | 차승언`,
-    description: `특허 ${patent.status} ${patent.applicationNo} (${patent.period})`,
+    title: `${patent.title} | SeungEon Cha`,
+    description: `Patent application ${patent.applicationNo} (${patent.period})`,
   };
 }
 
@@ -43,14 +42,14 @@ export default async function PatentDetailPage(
         className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-3" />
-        전체 특허
+        All patents
       </Link>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
         <Badge variant="secondary">{patent.status}</Badge>
         {patent.with && (
           <p className="font-mono text-xs italic text-muted-foreground/80">
-            {patent.with} 협력
+            w/ {patent.with}
           </p>
         )}
       </div>
@@ -66,7 +65,7 @@ export default async function PatentDetailPage(
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {patent.tags.map((tag) => (
           <Badge key={tag} variant="secondary">
-            {tagLabel(tag)}
+            {tag}
           </Badge>
         ))}
       </div>
@@ -79,8 +78,8 @@ export default async function PatentDetailPage(
 
       {relatedProjects.length > 0 && (
         <div className="mt-10 max-w-4xl border-t border-border pt-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
-            관련 프로젝트
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Related Projects
           </p>
           <ul className="mt-3 divide-y divide-border">
             {relatedProjects.map((project) => (
