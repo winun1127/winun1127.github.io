@@ -6,7 +6,7 @@ import Demo from "./Demo.astro";
 import Mock from "./Mock.astro";
 import Change from "./Change.astro";
 import { path, ui, type Lang } from "../lib/i18n";
-import { projects } from "../lib/projects";
+import { mainProjects } from "../lib/projects";
 import { history, otherProjects, papers, patents, profile, skills } from "../lib/profile";
 
 interface Props { lang: Lang }
@@ -31,7 +31,7 @@ const ko = lang === "ko";
 
   <section class="wins wrap" aria-label={ko ? "주요 성과" : "Key results"}>
     <ul>
-      {projects.map((p) => (
+      {mainProjects.map((p) => (
         <li>
           <a href={path(lang, `projects/${p.slug}/`)}>
             <span><b>{p.client[lang]}</b>{p.result.label[lang]}</span>
@@ -45,7 +45,7 @@ const ko = lang === "ko";
 
   <section class="wrap block" id="projects">
     <h2>{ui.projects[lang]}</h2>
-    {projects.map((p) => (
+    {mainProjects.map((p) => (
       <article class:list={["show", { live: p.slug === "accessibility-audit-agent" }]}>
         {p.slug === "accessibility-audit-agent" ? <div class="stage in"><Demo lang={lang} /></div> : <Mock slug={p.slug} lang={lang} />}
         <div class="tell">
@@ -63,7 +63,7 @@ const ko = lang === "ko";
     <h3 class="sub">{ko ? "그 밖의 프로젝트" : "Other projects"}</h3>
     <ul class="rows">
       {otherProjects.map((p) => (
-        <li><b>{p.title[lang]}</b><span>{p.org[lang]}, {p.role[lang]}</span><time>{p.period}</time></li>
+        <li><b>{p.slug ? <a href={path(lang, `projects/${p.slug}/`)}>{p.title[lang]}</a> : p.title[lang]}</b><span>{p.org[lang]}, {p.role[lang]}</span><time>{p.period}</time></li>
       ))}
     </ul>
   </section>

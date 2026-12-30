@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import qc from "../assets/qc-agent.png";
 import a11y from "../assets/a11y-agent.jpg";
 import uiAgent from "../assets/ui-agent.png";
+import ondevice from "../assets/ondevice-agent.png";
 import type { Text } from "./i18n";
 
 export type Chart = {
@@ -11,6 +12,8 @@ export type Chart = {
   rows: { label: Text; value: number; shown: string; final?: boolean }[];
 };
 export type Project = {
+  /** true면 첫 화면의 큰 소개 대신 "그 밖의 프로젝트"에서 연결합니다. */
+  minor?: boolean;
   slug: string;
   client: Text;
   title: Text;
@@ -404,4 +407,123 @@ export const projects: Project[] = [
       { text: { ko: "HCI Korea 2026 논문", en: "HCI Korea 2026 paper" }, href: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12745764" },
     ],
   },
+  {
+    minor: true,
+    slug: "on-device-slm",
+    client: { ko: "서울과학기술대학교", en: "SeoulTech" },
+    title: { ko: "온디바이스 Tool Calling SLM 경량화", en: "On-device tool-calling SLM compression" },
+    short: { ko: "온디바이스 SLM 경량화", en: "On-device SLM" },
+    summary: {
+      ko: "Qwen3-4B를 직접 경량화해, 클라우드 없이 스마트폰 안에서 앱 기능을 호출하는 Agent를 만들었습니다.",
+      en: "I compressed Qwen3-4B and built an agent that calls app functions entirely on a smartphone, without the cloud.",
+    },
+    period: "2026.11 – 2026.12",
+    role: { ko: "개인 프로젝트, 1인 수행. 「차세대인공지능」 Term Project", en: "Individual term project for the Next-Generation AI course" },
+    stack: ["PyTorch", "Qwen3-4B", "SFT", "Pruning", "Knowledge Distillation", "Quantization", "LiteRT-LM", "Android AppFunctions"],
+    image: ondevice,
+    alt: {
+      ko: "스마트폰 화면 두 개. 왼쪽 Agent에 Alice Smith에게 늦는다고 문자를 보내 달라고 하자 연락처 검색과 메시지 전송 함수를 차례로 호출했고, 오른쪽 채팅 앱에 메시지가 전송되어 있다.",
+      en: "Two phone screens. On the left, asked to text Alice Smith, the agent calls a contact search and then a send-message function. On the right, the message appears in the chat app.",
+    },
+    result: {
+      big: { ko: "1.12GB", en: "1.12 GB" },
+      from: { ko: "원본은 8.06GB", en: "Down from 8.06 GB" },
+      label: { ko: "모델 크기", en: "model size" },
+    },
+    change: {
+      before: { ko: "공식 샘플 Agent는 클라우드의 Gemini를 호출", en: "The official sample agent calls Gemini in the cloud" },
+      built: { ko: "파라미터를 절반으로 줄인 Tool Calling 모델", en: "A tool-calling model with half the parameters" },
+      now: { ko: "추론과 앱 기능 실행이 모두 스마트폰 안에서 끝납니다", en: "Inference and app actions all happen on the phone" },
+    },
+    problem: [
+      {
+        ko: "클라우드 모델로 스마트폰 앱을 다루면 개인 데이터가 기기 밖으로 나갑니다.",
+        en: "Controlling phone apps through a cloud model sends personal data off the device.",
+      },
+      {
+        ko: "원본 Qwen3-4B는 8.06GB입니다. 함수 호출을 학습시키고 INT4로 줄여도 스마트폰에서 응답하는 데 약 12초가 걸렸습니다.",
+        en: "Qwen3-4B is 8.06 GB. Even fine-tuned and quantized to INT4, it took about 12 seconds to respond on the phone.",
+      },
+    ],
+    work: [
+      {
+        title: { ko: "학습 데이터와 SFT", en: "Training data and SFT" },
+        body: {
+          ko: "함수 12개에 대한 합성 데이터로 학습 10,150행과 테스트 1,015행을 만들었습니다. SFT로 정확도를 60.9%에서 96.7%로 올렸습니다.",
+          en: "Built synthetic data for 12 functions: 10,150 training and 1,015 test rows. SFT raised accuracy from 60.9% to 96.7%.",
+        },
+      },
+      {
+        title: { ko: "Pruning과 Knowledge Distillation", en: "Pruning and knowledge distillation" },
+        body: {
+          ko: "중요도가 낮은 레이어와 MLP 폭을 잘라 내고 KD로 정확도를 복구하는 과정을 반복해, 파라미터를 4.02B에서 1.98B로 줄였습니다.",
+          en: "Repeatedly cut the least important layers and MLP width, then recovered accuracy with KD, going from 4.02B to 1.98B parameters.",
+        },
+      },
+      {
+        title: { ko: "INT4 양자화", en: "INT4 quantization" },
+        body: {
+          ko: "LiteRT-LM 변환기로 block-32 INT4 양자화를 적용했습니다. 정확도 손실은 0.9%p였습니다.",
+          en: "Applied block-32 INT4 with the LiteRT-LM converter, losing 0.9 percentage points of accuracy.",
+        },
+      },
+      {
+        title: { ko: "Android Agent", en: "Android agent" },
+        body: {
+          ko: "공식 AppFunctions 샘플의 클라우드 호출을 온디바이스 실행으로 바꾸고, 일정 앱과 할 일 앱을 직접 만들어 연결했습니다.",
+          en: "Replaced the cloud calls in the official AppFunctions sample with on-device inference, and built calendar and to-do apps for it to control.",
+        },
+      },
+    ],
+    decisions: [
+      {
+        title: { ko: "더 작은 모델 대신 정확도 기준을 지켰습니다", en: "Accuracy bar before a smaller model" },
+        body: {
+          ko: "3라운드까지 줄이면 0.79GB가 되지만 정확도가 80.8%로 떨어져 합격 기준 85%에 못 미쳤습니다. 90.5%를 유지한 2라운드 모델을 골랐습니다.",
+          en: "A third round reached 0.79 GB, but accuracy fell to 80.8%, below the 85% bar. I chose the second-round model, which held 90.5%.",
+        },
+      },
+      {
+        title: { ko: "QAT를 시도한 뒤 PTQ를 선택했습니다", en: "PTQ, after trying QAT" },
+        body: {
+          ko: "양자화를 고려해 다시 학습하는 QAT의 정확도가 85.9%로, 학습 없이 변환하는 PTQ의 89.6%보다 낮았습니다.",
+          en: "Quantization-aware training scored 85.9%, below the 89.6% of post-training quantization.",
+        },
+      },
+    ],
+    metrics: [
+      { value: { ko: "86%", en: "86%" }, label: { ko: "모델 크기 감소", en: "smaller model" } },
+      { value: { ko: "93.1%", en: "93.1%" }, label: { ko: "스마트폰에서 잰 정확도", en: "accuracy on the phone" } },
+      { value: { ko: "6.2초", en: "6.2 sec" }, label: { ko: "응답 시간 중앙값", en: "median response time" } },
+    ],
+    charts: [
+      {
+        title: { ko: "스마트폰 응답 시간", en: "Response time on the phone" },
+        note: { ko: "중앙값, 낮을수록 좋음", en: "Median, lower is better" },
+        max: 12,
+        rows: [
+          { label: { ko: "경량화 전", en: "Before pruning" }, value: 11.91, shown: "11.9 s" },
+          { label: { ko: "최종 모델", en: "Final model" }, value: 6.22, shown: "6.2 s", final: true },
+        ],
+      },
+      {
+        title: { ko: "스마트폰 정확도", en: "Accuracy on the phone" },
+        note: { ko: "높을수록 좋음", en: "Higher is better" },
+        max: 100,
+        rows: [
+          { label: { ko: "경량화 전", en: "Before pruning" }, value: 97.1, shown: "97.1%" },
+          { label: { ko: "최종 모델", en: "Final model" }, value: 93.1, shown: "93.1%", final: true },
+        ],
+      },
+    ],
+    method: {
+      ko: "Galaxy S24 Ultra의 GPU에서 테스트 102건으로 측정했습니다. 정확도는 함수 이름과 인자가 정답과 모두 일치한 비율입니다. ‘경량화 전’은 원본을 SFT한 뒤 INT4로 변환한 모델입니다. 라운드별 정확도는 테스트 1,015행으로 PC에서 잰 값입니다. 화면 속 14.0초는 모델을 세 번 호출한 전체 시간입니다.",
+      en: "Measured on a Galaxy S24 Ultra GPU with 102 test cases. Accuracy is the share of calls whose function name and arguments all match. “Before pruning” is the original model after SFT and INT4 conversion. Accuracy by round was measured on a PC with 1,015 test rows. The 14.0 seconds in the screenshot covers three model calls.",
+    },
+    links: [
+      { text: { ko: "GitHub 레포지토리", en: "GitHub repository" }, href: "https://github.com/winun1127/on-device-ai-term-project" },
+    ],
+  },
 ];
+
+export const mainProjects = projects.filter((p) => !p.minor);

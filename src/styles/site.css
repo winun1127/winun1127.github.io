@@ -210,6 +210,9 @@ h1 { font-size: clamp(2.375rem, 6.1vw, 5.25rem); line-height: 1.14; letter-spaci
 .pair { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 24px; }
 .pair b { display: block; margin-bottom: 10px; }
 
+.phone { align-items: center; }
+.phone img { width: min(100%, 560px); border-radius: 18px; box-shadow: 0 30px 70px -24px rgb(8 18 78 / .45); }
+
 /* 목록 */
 .sub { font-size: 1.5rem; margin: 56px 0 14px; }
 .rows li { display: grid; grid-template-columns: minmax(0, 1fr) 17em 9.5em; gap: 2px 24px; padding-block: 17px; border-top: 1px solid var(--line); }

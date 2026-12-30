@@ -6,13 +6,13 @@ import Fig from "./Fig.astro";
 import Mock from "./Mock.astro";
 import Change from "./Change.astro";
 import { path, ui, type Lang } from "../lib/i18n";
-import { projects, type Project } from "../lib/projects";
+import { mainProjects, type Project } from "../lib/projects";
 import { profile } from "../lib/profile";
 
 interface Props { lang: Lang; project: Project }
 const { lang, project: p } = Astro.props;
 const ko = lang === "ko";
-const next = projects[(projects.indexOf(p) + 1) % projects.length];
+const next = mainProjects[(mainProjects.indexOf(p) + 1) % mainProjects.length];
 ---
 <Base lang={lang} title={`${p.title[lang]} | ${profile.name[lang]}`} description={p.summary[lang]} page={`projects/${p.slug}/`}>
   <section class="case-head wrap">
@@ -25,6 +25,7 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
   </section>
 
   <div class="wrap">
+    {p.minor && <figure class="mock blue phone"><Image src={p.image} alt={p.alt[lang]} widths={[480, 1144]} sizes="(max-width: 600px) 80vw, 560px" /></figure>}
     {p.slug === "accessibility-audit-agent" ? <div class="stage in"><Demo lang={lang} /></div> : <Mock slug={p.slug} lang={lang} />}
     <Change change={p.change} lang={lang} />
   </div>
@@ -48,9 +49,9 @@ const next = projects[(projects.indexOf(p) + 1) % projects.length];
       </dl>
     </section>
 
-    <figure class="shot">
+    {!p.minor && <figure class="shot">
       <Image src={p.image} alt={p.alt[lang]} widths={[480, 900, 1600, 2300]} sizes="(max-width: 1240px) 92vw, 1160px" />
-    </figure>
+    </figure>}
     <section class="part">
       <h2>{ko ? "설계 판단" : "Design decisions"}</h2>
       <div>{p.decisions.map((d) => <><h3>{d.title[lang]}</h3><p>{d.body[lang]}</p></>)}</div>

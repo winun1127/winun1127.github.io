@@ -19,12 +19,19 @@ export const profile = {
   ],
 };
 
-export const otherProjects: { title: Text; org: Text; role: Text; period: string }[] = [
+export const otherProjects: { title: Text; org: Text; role: Text; period: string; slug?: string }[] = [
   {
     title: { ko: "Multi-Agent 기반 접근성 자동 진단 기술이전사업화", en: "Technology transfer of multi-agent accessibility audits" },
     org: { ko: "에스앤씨랩", en: "SNC Lab" },
     role: { ko: "참여연구원", en: "Researcher" },
     period: "2026.07 – 2027.03",
+  },
+  {
+    title: { ko: "온디바이스 Tool Calling SLM 경량화", en: "On-device tool-calling SLM compression" },
+    org: { ko: "서울과학기술대학교", en: "SeoulTech" },
+    role: { ko: "개인 프로젝트", en: "Individual project" },
+    period: "2026.11 – 2026.12",
+    slug: "on-device-slm",
   },
   {
     title: { ko: "미래교실 교사용 AI 분석-생성-코칭 코파일럿", en: "AI copilot for teachers: analysis, content and coaching" },
@@ -120,6 +127,7 @@ export const patents: { title: Text; no: string; status: Text }[] = [
 
 export const skills: { group: Text; items: string }[] = [
   { group: { ko: "LLM · Agent", en: "LLM and agents" }, items: "LangChain, LangGraph, Vercel AI SDK, MCP, Skills, Multi-Agent, RAG, vLLM, Ollama" },
+  { group: { ko: "모델 경량화", en: "Model compression" }, items: "SFT, Pruning, Knowledge Distillation, Quantization, LiteRT-LM" },
   { group: { ko: "언어 · 프레임워크", en: "Languages and frameworks" }, items: "Python, TypeScript, Next.js, FastAPI, PyTorch" },
   { group: { ko: "데이터 · 백엔드", en: "Data and backend" }, items: "PostgreSQL, SQL, Prisma, Pandas, NumPy, Supabase, Convex" },
   { group: { ko: "인프라 · 협업", en: "Infrastructure and collaboration" }, items: "Docker, Linux, GitHub, GitLab, Slack, Jira, Confluence" },
