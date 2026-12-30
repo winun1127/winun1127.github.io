@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/profile.png";
+import Base from "../layouts/Base.astro";
+import Demo from "./Demo.astro";
+import Mock from "./Mock.astro";
+import Change from "./Change.astro";
+import { path, ui, type Lang } from "../lib/i18n";
+import { projects } from "../lib/projects";
+import { history, otherProjects, papers, patents, profile, skills } from "../lib/profile";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+---
+<Base lang={lang} title={`${profile.name[lang]}, ${profile.job[lang]}`} description={profile.intro[lang]}>
+  <section class="hero">
+    <div class="wrap">
+      <p class="who">{ko ? "AI 엔지니어 차승언" : "SeungEon Cha, AI engineer"}</p>
+      <h1>{profile.headline[lang]}</h1>
+      <div class="under">
+        <p class="lede">{profile.intro[lang]}</p>
+        <div class="acts">
+          <a class="cta" href="#projects">{ko ? "프로젝트 보기" : "See the projects"}</a>
+          <a href={`mailto:${profile.email}`}>{ko ? "이메일" : "Email"}</a>
+          {profile.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wins wrap" aria-label={ko ? "주요 성과" : "Key results"}>
+    <ul>
+      {projects.map((p) => (
+        <li>
+          <a href={path(lang, `projects/${p.slug}/`)}>
+            <span><b>{p.client[lang]}</b>{p.result.label[lang]}</span>
+            <strong>{p.result.big[lang]}</strong>
+            <span>{p.result.from[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap block" id="projects">
+    <h2>{ui.projects[lang]}</h2>
+    {projects.map((p) => (
+      <article class:list={["show", { live: p.slug === "accessibility-audit-agent" }]}>
+        {p.slug === "accessibility-audit-agent" ? <div class="stage in"><Demo lang={lang} /></div> : <Mock slug={p.slug} lang={lang} />}
+        <div class="tell">
+          <p class="meta">{p.client[lang]}<span>{p.period}</span></p>
+          <h3><a href={path(lang, `projects/${p.slug}/`)}>{p.title[lang]}</a></h3>
+          <p>{p.summary[lang]}</p>
+          <dl class="nums">
+            {p.metrics.slice(0, 2).map((m) => <div><dt>{m.label[lang]}</dt><dd>{m.value[lang]}</dd></div>)}
+          </dl>
+          <span class="more" aria-hidden="true">{ui.read[lang]}</span>
+        </div>
+        <Change change={p.change} lang={lang} />
+      </article>
+    ))}
+    <h3 class="sub">{ko ? "그 밖의 프로젝트" : "Other projects"}</h3>
+    <ul class="rows">
+      {otherProjects.map((p) => (
+        <li><b>{p.title[lang]}</b><span>{p.org[lang]}, {p.role[lang]}</span><time>{p.period}</time></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="tint" id="research">
+    <div class="wrap block">
+      <h2>{ko ? "제1저자 논문 8편, 특허 4건" : "Eight first-author papers, four patent applications"}</h2>
+      <ul class="papers">
+        {papers.map((p) => (
+          <li class:list={{ major: p.major }}>
+            <span class="venue">{p.venue}{p.note && <small>{p.note[lang]}</small>}</span>
+            <span lang="en">{p.href ? <a href={p.href}>{p.title}</a> : p.title}</span>
+          </li>
+        ))}
+      </ul>
+      <h3 class="sub">{ko ? "특허" : "Patents"}</h3>
+      <ul class="rows">
+        {patents.map((p) => <li><b>{p.title[lang]}</b><span>{p.status[lang]}</span><time>{p.no}</time></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" id="background">
+    <div class="who-am">
+        <Image class="me" src={photo} alt={ko ? "차승언 프로필 사진" : "Portrait of SeungEon Cha"} width={300} densities={[1, 2]} />
+      <div><h2>{ko ? "이력" : "Background"}</h2><p>{ko ? "서울과학기술대학교 인간중심 인공지능 연구실에서 AI Agent를 연구하며, 기업과 함께 현업에 쓰이는 Agent를 만들어 왔습니다." : "I research AI agents at SeoulTech's Human-centered AI Lab, and build them with companies for everyday use."}</p></div>
+    </div>
+    <div class="cols">
+      <div>
+        {history.map((g) => (
+          <>
+            <h3>{g.group[lang]}</h3>
+            <ul class="hist">
+              {g.items.map((i) => (
+                <li><time>{i.when}</time><div><b>{i.what[lang]}</b>{i.detail && <p>{i.detail[lang]}</p>}</div></li>
+              ))}
+            </ul>
+          </>
+        ))}
+      </div>
+      <div>
+        <h3>{ko ? "기술" : "Skills"}</h3>
+        <dl class="skills">
+          {skills.map((s) => <div><dt>{s.group[lang]}</dt><dd>{s.items}</dd></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+</Base>

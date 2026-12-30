@@ -1,0 +1,49 @@
+---
+// 프로젝트의 핵심 동작을 단순하게 옮겨 그린 화면. 고객사의 실제 데이터는 쓰지 않습니다.
+import type { Lang } from "../lib/i18n";
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const ko = lang === "ko";
+const trace = [
+  { tool: "Grep", what: ko ? "제품별 판정 기준 찾기" : "Find the product's criteria" },
+  { tool: "Read", what: ko ? "기준 원문 읽기" : "Read them as written" },
+  { tool: "analyze", what: ko ? "월별 CV% 계산" : "Compute monthly CV%" },
+];
+const parts = ["Header", "Card", "Badge", "Chart", "Table"];
+---
+{slug === "qc-data-agent" && (
+  <figure class="mock blue" role="img" aria-label={ko ? "분석 Agent가 기준을 찾아 읽고, 도구로 계산한 뒤 추이 그래프로 답하는 모습" : "The analysis agent finds criteria, calculates with a tool, and answers with a trend chart"}>
+    <div class="win chat" aria-hidden="true">
+      <p class="ask">{ko ? "최근 6개월 CV% 경향을 분석해 줘" : "Analyze the CV% trend for the last six months"}</p>
+      <ul>{trace.map((t) => <li><svg class="ok" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#2249d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{t.tool}</code><span>{t.what}</span></li>)}</ul>
+      <svg viewBox="0 0 440 168">
+        <path d="M0 40h440M0 80h440M0 120h440" stroke="#e6e8ee"/>
+        <path d="M0 58h440" stroke="#10131c" stroke-width="1.5" stroke-dasharray="5 5"/>
+        <text x="4" y="50" font-size="13" font-weight="600" fill="#10131c">{ko ? "판정 기준" : "Criterion"}</text>
+        <path d="M30 122C70 116 80 104 110 106s50 20 80 12 50-30 80-34 50 18 80 10 40-48 70-54V150H30z" fill="#2249d6" opacity=".1"/>
+        <path d="M30 122C70 116 80 104 110 106s50 20 80 12 50-30 80-34 50 18 80 10 40-48 70-54" fill="none" stroke="#2249d6" stroke-width="3" stroke-linecap="round"/>
+        {[[30, 122], [110, 106], [190, 118], [270, 84], [350, 94]].map(([x, y]) => <circle cx={x} cy={y} r="5" fill="#fff" stroke="#2249d6" stroke-width="3" />)}
+        <circle cx="420" cy="40" r="11" fill="#ffcf33"/><circle cx="420" cy="40" r="5" fill="#10131c"/>
+      </svg>
+      <p class="say-back">{ko ? "마지막 달이 기준을 넘었습니다. 확인이 필요합니다." : "The last month crosses the criterion and needs a check."}</p>
+    </div>
+    <figcaption aria-hidden="true">{ko ? "동작을 옮겨 그린 예시이며 실제 측정값이 아닙니다" : "Illustration of the flow, not measured data"}</figcaption>
+  </figure>
+)}
+{slug === "design-system-ui-agent" && (
+  <figure class="mock night" role="img" aria-label={ko ? "대화로 대시보드를 요청하면 Agent가 등록된 컴포넌트를 조립해 화면을 만드는 모습" : "A dashboard request in chat, assembled by the agent from registered components"}>
+    <div class="win build" aria-hidden="true">
+      <div class="left">
+        <p class="ask">{ko ? "공정 현황 대시보드를 만들어 줘" : "Build a process status dashboard"}</p>
+        <ul>{parts.map((p) => <li><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="#2249d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><code>{p}</code></li>)}</ul>
+      </div>
+      <div class="dash">
+        <div class="bar1"><i></i><i></i></div>
+        <div class="stats">{["#2249d6", "#2249d6", "#ffcf33"].map((c, i) => <div><i></i><b style={`width:${[62, 48, 70][i]}%`}></b><em style={`background:${c}`}></em></div>)}</div>
+        <div class="plot">{[38, 56, 47, 70, 62, 84, 76, 92].map((h, i) => <i style={`height:${h}%`} class:list={{ hot: i === 7 }}></i>)}</div>
+        <div class="tbl">{[70, 54, 62].map((w) => <p><i style={`width:${w}%`}></i><em></em></p>)}</div>
+      </div>
+    </div>
+    <figcaption aria-hidden="true">{ko ? "동작을 옮겨 그린 예시 화면입니다" : "Illustration of the flow"}</figcaption>
+  </figure>
+)}

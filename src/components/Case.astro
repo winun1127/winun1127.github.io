@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Demo from "./Demo.astro";
+import Fig from "./Fig.astro";
+import Mock from "./Mock.astro";
+import Change from "./Change.astro";
+import { path, ui, type Lang } from "../lib/i18n";
+import { projects, type Project } from "../lib/projects";
+import { profile } from "../lib/profile";
+
+interface Props { lang: Lang; project: Project }
+const { lang, project: p } = Astro.props;
+const ko = lang === "ko";
+const next = projects[(projects.indexOf(p) + 1) % projects.length];
+---
+<Base lang={lang} title={`${p.title[lang]} | ${profile.name[lang]}`} description={p.summary[lang]} page={`projects/${p.slug}/`}>
+  <section class="case-head wrap">
+    <p class="meta">{p.client[lang]}<span>{p.period}</span></p>
+    <h1>{p.title[lang]}</h1>
+    <div class="under">
+      <p class="lede">{p.summary[lang]}</p>
+      <p class="big"><span>{p.result.label[lang]}</span><strong>{p.result.big[lang]}</strong><span>{p.result.from[lang]}</span></p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {p.slug === "accessibility-audit-agent" ? <div class="stage in"><Demo lang={lang} /></div> : <Mock slug={p.slug} lang={lang} />}
+    <Change change={p.change} lang={lang} />
+  </div>
+
+  <div class="wrap case">
+
+    <dl class="facts">
+      <div><dt>{ko ? "역할" : "Role"}</dt><dd>{p.role[lang]}</dd></div>
+      <div><dt>{ko ? "기술" : "Stack"}</dt><dd>{p.stack.join(", ")}</dd></div>
+    </dl>
+
+    <section class="part">
+      <h2>{ko ? "문제" : "The problem"}</h2>
+      <div>{p.problem.map((t) => <p>{t[lang]}</p>)}</div>
+    </section>
+
+    <section class="part">
+      <h2>{ko ? "만든 것" : "What I built"}</h2>
+      <dl class="work">
+        {p.work.map((w) => <div><dt>{w.title[lang]}</dt><dd>{w.body[lang]}</dd></div>)}
+      </dl>
+    </section>
+
+    <figure class="shot">
+      <Image src={p.image} alt={p.alt[lang]} widths={[480, 900, 1600, 2300]} sizes="(max-width: 1240px) 92vw, 1160px" />
+    </figure>
+    <section class="part">
+      <h2>{ko ? "설계 판단" : "Design decisions"}</h2>
+      <div>{p.decisions.map((d) => <><h3>{d.title[lang]}</h3><p>{d.body[lang]}</p></>)}</div>
+    </section>
+
+
+    <section class="part">
+      <h2>{ko ? "결과" : "Results"}</h2>
+      <div>
+        <dl class="nums wide">
+          {p.metrics.map((m) => <div><dt>{m.label[lang]}</dt><dd>{m.value[lang]}</dd></div>)}
+        </dl>
+        <Fig slug={p.slug} lang={lang} />
+        {p.charts.map((c) => (
+          <figure class="chart">
+            <figcaption><b>{c.title[lang]}</b>{c.note && <span>{c.note[lang]}</span>}</figcaption>
+            {c.rows.map((r) => (
+              <div class:list={["bar", { final: r.final }]}>
+                <span>{r.label[lang]}</span>
+                <i style={`--w:${(r.value / c.max) * 100}%`}></i>
+                <b>{r.shown}</b>
+              </div>
+            ))}
+          </figure>
+        ))}
+        <p class="method">{p.method[lang]}</p>
+        {p.links.length > 0 && <ul class="links">{p.links.map((l) => <li><a href={l.href}>{l.text[lang]}</a></li>)}</ul>}
+      </div>
+    </section>
+
+    <a class="next" href={path(lang, `projects/${next.slug}/`)}><span>{ui.next[lang]}</span><b>{next.title[lang]}</b></a>
+  </div>
+</Base>

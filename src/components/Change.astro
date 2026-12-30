@@ -1,0 +1,9 @@
+---
+import { ui, type Lang } from "../lib/i18n";
+import type { Project } from "../lib/projects";
+interface Props { change: Project["change"]; lang: Lang }
+const { change, lang } = Astro.props;
+---
+<dl class="change">
+  {(["before", "built", "now"] as const).map((k) => <div class={k}><dt>{ui[k][lang]}</dt><dd>{change[k][lang]}</dd></div>)}
+</dl>

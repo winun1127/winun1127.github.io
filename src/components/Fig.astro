@@ -1,0 +1,23 @@
+---
+// 프로젝트마다 실제 수치를 칸의 개수로 그린 그림
+import type { Lang } from "../lib/i18n";
+interface Props { slug: string; lang: Lang }
+const { slug, lang } = Astro.props;
+const ko = lang === "ko";
+const cells = (n: number) => Array.from({ length: n });
+---
+{slug === "qc-data-agent" && (
+  <figure class="fig f50">
+    <div class="cells" aria-hidden="true">{cells(50).map((_, i) => <i class:list={{ now: i === 0 }} />)}</div>
+    <figcaption>{ko ? "한 칸이 24초입니다. 50칸, 약 20분이 걸리던 일이 한 칸으로 끝납니다." : "Each square is 24 seconds. Work that filled all 50, about 20 minutes, now takes one."}</figcaption>
+  </figure>
+)}
+{slug === "design-system-ui-agent" && (
+  <figure class="fig f413">
+    <div class="pair" aria-hidden="true">
+      <div><b>{ko ? "RAG 413건" : "RAG 413"}</b><div class="cells">{cells(413).map(() => <i />)}</div></div>
+      <div><b>{ko ? "Registry 12건" : "Registry 12"}</b><div class="cells">{cells(12).map(() => <i class="now" />)}</div></div>
+    </div>
+    <figcaption>{ko ? "점 하나가 빠뜨린 디자인 규칙 하나입니다. 컴포넌트를 가져다 쓰게 하자 413건이 12건으로 줄었습니다." : "Each dot is a design rule left out. Supplying ready-made components cut 413 omissions to 12."}</figcaption>
+  </figure>
+)}

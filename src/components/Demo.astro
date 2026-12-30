@@ -1,0 +1,103 @@
+---
+import type { Lang, Text } from "../lib/i18n";
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ko = lang === "ko";
+
+// 예시 쇼핑몰의 여섯 요소. 판정 이유는 진단 매뉴얼의 "적절한 대체 텍스트" 기준을 따릅니다.
+const items: { id: string; name: Text; code: string; why: Text }[] = [
+  { id: "logo", name: { ko: "로고", en: "Logo" }, code: 'alt="logo.png"', why: { ko: "파일명을 그대로 넣었습니다", en: "A file name used as alt text" } },
+  { id: "mug", name: { ko: "머그컵 사진", en: "Mug photo" }, code: "<img src=…>", why: { ko: "대체 텍스트가 없습니다", en: "Alt text is missing" } },
+  { id: "lamp", name: { ko: "조명 사진", en: "Lamp photo" }, code: ko ? 'alt="이미지 조명"' : 'alt="image lamp"', why: { ko: "‘이미지’라는 말머리가 붙었습니다", en: "Starts with the word “image”" } },
+  { id: "plant", name: { ko: "화분 사진", en: "Plant photo" }, code: 'aria-labelledby="p3"', why: { ko: "없는 id를 참조합니다", en: "Refers to an id that doesn't exist" } },
+  { id: "search", name: { ko: "검색 버튼", en: "Search button" }, code: ko ? 'alt="돋보기"' : 'alt="magnifying glass"', why: { ko: "기능이 아니라 모양을 설명합니다", en: "Describes the shape, not the function" } },
+  { id: "sale", name: { ko: "세일 배너", en: "Sale banner" }, code: ko ? 'alt="겨울 세일"' : 'alt="Winter sale"', why: { ko: "이미지 속 ‘50%’가 빠졌습니다", en: "Leaves out the “50%” in the image" } },
+];
+const at = (id: string) => items.findIndex((i) => i.id === id);
+const mark = (id: string) => {
+  const i = items[at(id)];
+  return { type: "button" as const, "data-n": at(id), class: `el ${id} on`, "data-no": at(id) + 1, "aria-label": `${i.name[lang]}: ${i.why[lang]}` };
+};
+---
+<figure class="demo" data-demo>
+  <div class="win-top">
+    <b>{ko ? "웹 접근성 진단 Agent" : "Web accessibility audit agent"}</b>
+    <span class="state" data-busy={ko ? "진단 중" : "Auditing"} data-done={ko ? "위반 6건" : "6 violations"}>{ko ? "위반 6건" : "6 violations"}</span>
+  </div>
+  <div class="split">
+  <div class="shop">
+    <button {...mark("logo")}><svg viewBox="0 0 74 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="#14161c"/><path d="M28 6h42v4H28zM28 13h28v4H28z" fill="#14161c"/></svg></button>
+    <span class="menu" aria-hidden="true"><i></i><i></i><i></i></span>
+    <button {...mark("search")}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#14161c" stroke-width="2.6"/><path d="m15 15 6 6" stroke="#14161c" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button {...mark("sale")}>
+      <svg viewBox="0 0 520 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path fill="#bfe0ea" d="M0 0h520v130H0z"/><circle cx="446" cy="34" r="20" fill="#fff"/>
+        <path fill="#8fc3d4" d="M210 130 330 44l64 48 50-34 76 60v12z"/><path fill="#fff" d="m330 44-36 26 20-3 14 11 16-12 22 5zM444 58l-24 17 16-2 12 8 20-3z"/>
+        <path fill="#e9f5f8" d="M0 112c120-22 250 14 520-6v24H0z"/><path fill="#2d6a5f" d="m256 116 14-40 14 40zM288 120l11-32 11 32z"/>
+      </svg>
+      <span class="copy"><b>{ko ? "겨울 세일" : "Winter sale"}</b><strong>{ko ? "최대 50%" : "Up to 50%"}</strong></span>
+    </button>
+    <button {...mark("mug")}><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#f3d9c9" d="M0 0h120v90H0z"/><ellipse cx="60" cy="74" rx="34" ry="5" fill="#dcb8a2"/><path d="M78 34h8a11 11 0 0 1 0 24h-8" fill="none" stroke="#c4472f" stroke-width="7"/><path fill="#d9573c" d="M36 24h44v40a10 10 0 0 1-10 10H46a10 10 0 0 1-10-10z"/><path fill="#c4472f" d="M66 24h14v40a10 10 0 0 1-10 10h-8c4-14 5-32 4-50z"/><ellipse cx="58" cy="24" rx="22" ry="5" fill="#5b2a1d"/></svg></button>
+    <button {...mark("lamp")}><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#dfe3d2" d="M0 0h120v90H0z"/><path fill="#f7edbd" d="m42 38-14 40h64L78 38z"/><ellipse cx="60" cy="79" rx="24" ry="4" fill="#c3c9b1"/><path fill="#39423a" d="M58 36h4v40h-4zM46 75h28v4H46z"/><path fill="#e2a21f" d="M48 12h24l12 27H36z"/><path fill="#c98a12" d="M64 12h8l12 27H70z"/></svg></button>
+    <button {...mark("plant")}><svg viewBox="0 0 120 90" aria-hidden="true"><path fill="#d8dcee" d="M0 0h120v90H0z"/><ellipse cx="60" cy="80" rx="26" ry="4" fill="#b7bdd8"/><path fill="#2d6a5f" d="M60 56C38 52 32 36 34 20c16 4 26 16 26 36z"/><path fill="#3f8a7a" d="M60 56c0-22 8-36 26-42 4 20-6 38-26 42z"/><path fill="#245449" d="M60 58c-8-14-8-32 0-46 8 14 8 32 0 46z"/><path fill="#f4f1ea" d="M42 54h36l-4 26H46z"/><path fill="#dcd6c8" d="M66 54h12l-4 26H64z"/></svg></button>
+  </div>
+    <ol class="log">
+      {items.map((i, n) => (
+        <li class:list={["on", { now: n === items.length - 1 }]} data-v={n}>
+          <span class="no" aria-hidden="true">{n + 1}</span>
+          <div><b>{i.why[lang]}</b><code>{i.code}</code></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption>
+    <span>{ko ? "제가 만든 Agent의 진단 방식을 예시 페이지로 옮겼습니다. 요소를 눌러 보세요." : "How the agent I built audits a page, on an example shop. Select any element."}</span>
+    <button type="button" class="replay" hidden>{ko ? "다시 진단" : "Run again"}</button>
+  </figcaption>
+</figure>
+
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>("[data-demo]:not([data-ready])")) {
+    demo.dataset.ready = "";
+    const els = [...demo.querySelectorAll<HTMLElement>(".el")];
+    const rows = [...demo.querySelectorAll<HTMLElement>(".log li")];
+    const state = demo.querySelector<HTMLElement>(".state")!;
+    const replay = demo.querySelector<HTMLButtonElement>(".replay")!;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const el = (n: number) => els.find((e) => Number(e.dataset.n) === n)!;
+    let timer = 0;
+
+    const focus = (n: number) => {
+      rows.forEach((r, i) => r.classList.toggle("now", i === n));
+      els.forEach((e) => e.classList.toggle("now", Number(e.dataset.n) === n));
+    };
+    const finish = () => {
+      clearTimeout(timer);
+      [...els, ...rows].forEach((e) => e.classList.add("on"));
+      demo.classList.remove("busy");
+      state.textContent = state.dataset.done!;
+    };
+    const run = () => {
+      clearTimeout(timer);
+      if (still.matches) return finish();
+      [...els, ...rows].forEach((e) => e.classList.remove("on", "now"));
+      demo.classList.add("busy");
+      state.textContent = state.dataset.busy!;
+      let n = 0;
+      const step = () => {
+        el(n).classList.add("on");
+        rows[n].classList.add("on");
+        focus(n);
+        timer = ++n < els.length ? window.setTimeout(step, 850) : window.setTimeout(finish, 700);
+      };
+      timer = window.setTimeout(step, 600);
+    };
+
+    els.forEach((e) => e.addEventListener("click", () => { finish(); focus(Number(e.dataset.n)); }));
+    replay.hidden = false;
+    replay.addEventListener("click", run);
+    new IntersectionObserver((entries, io) => {
+      if (entries.some((s) => s.isIntersecting)) { io.disconnect(); run(); }
+    }, { threshold: 0.35 }).observe(demo);
+  }
+</script>
