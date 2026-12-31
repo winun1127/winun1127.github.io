@@ -57,14 +57,20 @@ export const papers: { venue: string; note?: Text; title: string; href?: string;
   {
     venue: "CHI 2026 Extended Abstracts",
     major: true,
-    note: { ko: "HCI 분야 대표 국제학회", en: "Leading international HCI conference" },
+    note: {
+      ko: "BK21+ 선정 Computer Science 분야 최우수학술대회 (채택률 38.2%)",
+      en: "BK21+ top-tier computer science conference (38.2% acceptance rate)",
+    },
     title: "Design System-Compliant User Interface Generation with LLM Agents: A Comparative Study of Context Engineering Strategies",
     href: "https://dl.acm.org/doi/full/10.1145/3772363.3798616",
   },
   {
     venue: "CHI 2025 Extended Abstracts",
     major: true,
-    note: { ko: "HCI 분야 대표 국제학회", en: "Leading international HCI conference" },
+    note: {
+      ko: "BK21+ 선정 Computer Science 분야 최우수학술대회 (채택률 32.8%)",
+      en: "BK21+ top-tier computer science conference (32.8% acceptance rate)",
+    },
     title: "CLONE: Synthetic Guideline-based Clinical Reasoning with LLMs for Early Diagnosis of Mild Cognitive Impairment",
     href: "https://dl.acm.org/doi/full/10.1145/3706599.3720111",
   },
